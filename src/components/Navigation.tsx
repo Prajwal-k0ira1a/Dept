@@ -19,15 +19,16 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
             className="text-2xl font-bold gradient-tech bg-clip-text text-transparent"
           >
-            CYBER<span className="text-primary">TECH</span>
-          </motion.div>
+          </motion.div> */}
 
+          <span className="text-primary">TECH</span>
+          
           <div className="flex gap-8">
             {navItems.map((item, index) => (
               <motion.div
