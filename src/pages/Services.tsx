@@ -1,43 +1,37 @@
 import { motion } from "framer-motion";
-import { Server, Shield, Database, Cloud, Code, Cpu } from "lucide-react";
+import { Wrench, Monitor, Volume2, ClipboardList, Settings } from "lucide-react";
 
 const Services = () => {
   const services = [
     {
-      icon: Server,
-      title: "Infrastructure Management",
-      description: "Complete server setup, maintenance, and optimization for peak performance",
+      icon: Wrench,
+      title: "Troubleshooting for Staff and Students",
+      description: "Quick diagnosis and resolution of issues impacting daily work and learning",
       color: "hsl(189 94% 43%)",
     },
     {
-      icon: Shield,
-      title: "Cybersecurity",
-      description: "Advanced threat detection and protection for your digital assets",
+      icon: Monitor,
+      title: "PC Setup",
+      description: "Device provisioning, OS installation, drivers, and essential software setup",
       color: "hsl(280 80% 50%)",
     },
     {
-      icon: Database,
-      title: "Data Solutions",
-      description: "Efficient database design, migration, and backup strategies",
+      icon: Volume2,
+      title: "Sound Setup",
+      description: "Audio device configuration for classrooms, events, and meetings",
       color: "hsl(217 91% 60%)",
     },
     {
-      icon: Cloud,
-      title: "Cloud Services",
-      description: "Seamless cloud migration and management across all platforms",
+      icon: ClipboardList,
+      title: "Daily Tech Surveys",
+      description: "Routine checks to ensure systems, labs, and equipment run smoothly",
       color: "hsl(142 76% 45%)",
     },
     {
-      icon: Code,
-      title: "Custom Development",
-      description: "Tailored software solutions built for your specific needs",
+      icon: Settings,
+      title: "Tech-related Setups",
+      description: "Network, peripherals, and application setups tailored to your needs",
       color: "hsl(189 94% 43%)",
-    },
-    {
-      icon: Cpu,
-      title: "AI Integration",
-      description: "Cutting-edge AI and machine learning implementation",
-      color: "hsl(280 80% 50%)",
     },
   ];
 

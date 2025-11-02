@@ -4,7 +4,7 @@ import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { useState } from "react";
 import { toast } from "sonner";
-import { QrCode } from "lucide-react";
+import { QrCode, User, Users, Mail, Phone } from "lucide-react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -33,6 +33,35 @@ const Contact = () => {
       title: "Feedback",
       color: "hsl(217 91% 60%)",
       qrUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://cybertech.com/feedback",
+    },
+  ];
+
+  const head = {
+    name: "Head of Department",
+    role: "Department Lead",
+    email: "head@yourdept.edu",
+    phone: "+977-0000000000",
+    color: "hsl(189 94% 43%)",
+  };
+
+  const teamMembers = [
+    {
+      name: "Member One",
+      role: "IT Support Technician",
+      email: "member1@yourdept.edu",
+      color: "hsl(280 80% 50%)",
+    },
+    {
+      name: "Member Two",
+      role: "Systems Assistant",
+      email: "member2@yourdept.edu",
+      color: "hsl(217 91% 60%)",
+    },
+    {
+      name: "Member Three",
+      role: "Audio/Visual Specialist",
+      email: "member3@yourdept.edu",
+      color: "hsl(142 76% 45%)",
     },
   ];
 
@@ -145,6 +174,86 @@ const Contact = () => {
               Send Message
             </Button>
           </form>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-20 relative"
+        >
+          <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
+            <div className="w-[700px] h-[200px] bg-primary/10 blur-3xl rounded-full" />
+          </div>
+          <h2 className="text-3xl font-bold mb-8 text-center">
+            Head of <span className="text-primary">Department</span>
+          </h2>
+          <div className="glass-effect p-8 md:p-10 rounded-2xl max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 border">
+            <div
+              className="w-24 h-24 rounded-full flex items-center justify-center ring-4 ring-primary/20"
+              style={{ background: `linear-gradient(135deg, ${head.color} 0%, transparent 100%)`, border: `2px solid ${head.color}` }}
+            >
+              <User className="w-12 h-12" style={{ color: head.color }} />
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 mb-3">
+                <span className="px-3 py-1 rounded-full text-xs tracking-wide uppercase bg-primary/10 text-primary border border-primary/20">Leadership</span>
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold mb-1">{head.name}</h3>
+              <p className="text-muted-foreground mb-6">{head.role}</p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                <a href={`mailto:${head.email}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border hover:bg-background/60 transition-colors">
+                  <Mail className="w-4 h-4" /> {head.email}
+                </a>
+                <a href={`tel:${head.phone}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border hover:bg-background/60 transition-colors">
+                  <Phone className="w-4 h-4" /> {head.phone}
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="mt-20"
+        >
+          <h2 className="text-3xl font-bold mb-8 text-center">
+            Our <span className="text-primary">Team</span>
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {teamMembers.map((m, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.06 * i }}
+                className="glass-effect p-6 rounded-2xl glow-hover-cyan border hover:-translate-y-1 transition-transform"
+              >
+                <div className="flex items-center gap-4 mb-4">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center ring-2 ring-primary/20"
+                    style={{ background: `linear-gradient(135deg, ${m.color} 0%, transparent 100%)`, border: `1px solid ${m.color}` }}
+                  >
+                    <Users className="w-6 h-6" style={{ color: m.color }} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-lg">{m.name}</h3>
+                      <span className="px-2 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary border border-primary/20">{i === 0 ? "Support" : i === 1 ? "Systems" : "A/V"}</span>
+                    </div>
+                    <p className="text-muted-foreground text-sm">{m.role}</p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between mt-4">
+                  <a href={`mailto:${m.email}`} className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-lg border hover:bg-background/60 transition-colors">
+                    <Mail className="w-4 h-4" /> {m.email}
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </div>
