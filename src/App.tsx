@@ -13,6 +13,7 @@ import Ticket from "./pages/Ticket";
 import NotFound from "./pages/NotFound";
 // Prakriti is Coding
 const queryClient = new QueryClient();
+// Prajwal is hERE
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
