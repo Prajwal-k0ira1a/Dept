@@ -11,7 +11,7 @@ import Troubleshoot from "./pages/Troubleshoot";
 import Contact from "./pages/Contact";
 import Ticket from "./pages/Ticket";
 import NotFound from "./pages/NotFound";
-
+// Prakriti is Coding
 const queryClient = new QueryClient();
 
 const App = () => (
